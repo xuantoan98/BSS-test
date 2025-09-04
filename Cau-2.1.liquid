@@ -3,7 +3,9 @@
   {% for product in collection.products limit: 8 %}
     <div class="product-card">
       <div class="product-card__badges">
-        <span class="badge-sale">Sale</span>
+        {% if product.compare_at_price and product.compare_at_price > product.price %}
+          <span class="badge-sale">Sale</span>
+        {%- endif -%}
       </div>
       <div class="product-card__image">
         <img
@@ -17,8 +19,12 @@
           <a href="#">Product card 1</a>
         </div>
         <div class="product-card__info--price">
-          <span class="regular-price">39.9$</span>
-          <span class="sale-price">59.9$</span>
+          {% if product.compare_at_price and product.compare_at_price > product.price %}
+            <span class="regular-price">{{ product.price }}</span>
+            <span class="sale-price">{{ product.compare_at_price }}</span>
+          {% else %}
+            <span class="regular-price">{{ product.price }}</span>  
+          {% endif %}
         </div>
       </div>
     </div>
