@@ -1,0 +1,19 @@
+{% comment %}
+  Câu 5.1: Liệt kê 3 cách tối ưu hóa performance cho Shopify theme:
+
+  1. Dùng các filter shopify cung cấp để gender content như hình ảnh, video,... với đầy đủ các thuộc tính bắt buộc.
+  2. Các file js bắt buộc phải có thuộc tính deffer để tránh việc tải tài nguyên khi chưa cần thiết. Page nào cần file thì mới tải. Sử dụng các Custom Element thay cho việc querySelectorAll và bind event vào element.
+  3. 
+{% endcomment %}
+
+{% comment %}
+  Câu 5.2: Viết liquid code để hiển thị "Sale" badge nếu sản phẩm có compare_at_price:
+{% endcomment %}
+<div class="product-card__info--price">
+  {% if product.compare_at_price and product.compare_at_price > product.price %}
+    <span class="regular-price">{{ product.price }}</span>
+    <span class="sale-price">{{ product.compare_at_price }}</span>
+  {% else %}
+    <span class="regular-price">{{ product.price }}</span>  
+  {% endif %}
+</div>

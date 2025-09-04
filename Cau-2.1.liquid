@@ -1,0 +1,26 @@
+{% comment %} Caau 2.1 {% endcomment %}
+{% if collection.products.size > 0 %}
+  {% for product in collection.products limit: 8 %}
+    <div class="product-card">
+      <div class="product-card__badges">
+        <span class="badge-sale">Sale</span>
+      </div>
+      <div class="product-card__image">
+        <img
+          src="https://plus.unsplash.com/premium_photo-1715107534993-67196b65cde7?q=80&w=736&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+          alt="product card 1"
+          class="product-card__image--img"
+        >
+      </div>
+      <div class="product-card__info">
+        <div class="product-card__info--title">
+          <a href="#">Product card 1</a>
+        </div>
+        <div class="product-card__info--price">
+          <span class="regular-price">39.9$</span>
+          <span class="sale-price">59.9$</span>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+{% endif %}

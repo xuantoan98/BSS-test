@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      .container {
+        margin: 0 auto;
+        padding: 20px 20px;
+      }
+
+      .product-card__image:hover img {
+        transform: scale(1.05);
+        transition: all 0.3s ease-in-out;
+      }
+
+      .product-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        row-gap: 8px;
+      }
+
+      .badge-sale {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        background-color: red;
+        color: white;
+        padding: 5px 10px;
+        z-index: 2;
+      }
+
+      .product-card__image--img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .layout-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        column-gap: 8px;
+        row-gap: 20px;
+      }
+
+      .product-card__info {
+        display: flex;
+        flex-direction: column;
+        row-gap: 8px;
+      }
+
+      .layout-header__menu {
+        display: none;
+      }
+
+      .layout-header__menu ul {
+        list-style: none;
+        display: flex;
+        align-content: center;
+        justify-content: center;
+        gap: 16px;
+      }
+
+      .layout-header__menu ul li a {
+        text-decoration: none;
+        color: #000;
+      }
+
+      .layout-header__menu ul li a:hover {
+        text-decoration: underline;
+      }
+
+      .layout-header {
+        display: flex;
+        align-content: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+      }
+
+      .layout-header__icon-cart {
+        display: none;
+      }
+
+      .sale-price {
+        text-decoration: line-through;
+        opacity: 0.6
+      }
+
+      @media (min-width: 768px) {
+        .layout-grid {
+          grid-template-columns: repeat(2, 1fr);
+          column-gap: 8px;
+          row-gap: 20px;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .container {
+          margin: 0 auto;
+          padding: 20px 80px;
+        }
+        .layout-grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+
+        .layout-header__menu {
+          display: flex;
+        }
+
+        .layout-header__icon-cart {
+          display: block;
+        }
+
+        .layout-header__icon-hamburger {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="layout-header">
+        <div class="layout-header__logo">
+          LOGO
+        </div>
+
+        <div class="layout-header__menu">
+          <ul class="layout-header__menu--list">
+            <li class="layout-header__menu--item"><a href="#">Home</a></li>
+            <li class="layout-header__menu--item"><a href="#">Shop</a></li>
+            <li class="layout-header__menu--item"><a href="#">Blog</a></li>
+            <li class="layout-header__menu--item"><a href="#">About</a></li>
+            <li class="layout-header__menu--item"><a href="#">Contact</a></li>
+        </div>
+
+        <div class="layout-header__icon-cart">
+          <svg class="icon" width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g clip-path="url(#clip0_9091_913)">
+            <path d="M12.965 4.03098H12.2662C12.0527 2.32385 10.6176 1 8.88461 1C7.15164 1 5.71673 2.32385 5.50308 4.03098H4.80419C4.085 4.03098 3.5 4.62684 3.5 5.35937V13.6716C3.5 14.4041 4.085 15 4.80419 15H12.965C13.6842 15 14.2692 14.4041 14.2692 13.6716V5.35937C14.2692 4.62684 13.6842 4.03098 12.965 4.03098ZM8.88461 1.88256C10.1388 1.88256 11.1838 2.81254 11.39 4.03098H6.37922C6.58545 2.81254 7.63043 1.88256 8.88461 1.88256ZM13.4027 13.6716C13.4027 13.9175 13.2064 14.1174 12.965 14.1174H4.80419C4.56281 14.1174 4.36649 13.9175 4.36649 13.6716V5.35937C4.36649 5.11351 4.56281 4.91354 4.80419 4.91354H12.965C13.2064 4.91354 13.4027 5.11351 13.4027 5.35937V13.6716Z" fill="currentColor"/>
+            </g>
+            <defs>
+            <clipPath id="clip0_9091_913">
+            <rect width="10.7692" height="14" fill="white" transform="translate(3.5 1)"/>
+            </clipPath>
+            </defs>
+          </svg>
+
+        </div>
+
+        <div class="layout-header__icon-hamburger">
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            class="icon icon-hamburger"
+            width="17"
+            height="9"
+            viewBox="0 0 17 9"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <line x1="0.5" y1="0.5" x2="16.5" y2="0.500001" stroke="currentColor"/>
+            <line x1="0.5" y1="8.5" x2="16.5" y2="8.5" stroke="currentColor"/>
+          </svg>
+        </div>
+      </div>
+      <div class="layout-grid">
+        <div class="product-card">
+          <div class="product-card__badges">
+            <span class="badge-sale">Sale</span>
+          </div>
+          <div class="product-card__image">
+            <img
+              src="https://plus.unsplash.com/premium_photo-1715107534993-67196b65cde7?q=80&w=736&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+              alt="product card 1"
+              class="product-card__image--img"
+            >
+          </div>
+          <div class="product-card__info">
+            <div class="product-card__info--title">
+              <a href="#">Product card 1</a>
+            </div>
+            <div class="product-card__info--price">
+              <span class="regular-price">39.9$</span>
+              <span class="sale-price">59.9$</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card__badges">
+            <span class="badge-sale">Sale</span>
+          </div>
+          <div class="product-card__image">
+            <img
+              src="https://plus.unsplash.com/premium_photo-1715107534993-67196b65cde7?q=80&w=736&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+              alt="product card 1"
+              class="product-card__image--img"
+            >
+          </div>
+          <div class="product-card__info">
+            <div class="product-card__info--title">
+              <a href="#">Product card 1</a>
+            </div>
+            <div class="product-card__info--price">
+              <span class="regular-price">39.9$</span>
+              <span class="sale-price">59.9$</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card__badges">
+            <span class="badge-sale">Sale</span>
+          </div>
+          <div class="product-card__image">
+            <img
+              src="https://plus.unsplash.com/premium_photo-1715107534993-67196b65cde7?q=80&w=736&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+              alt="product card 1"
+              class="product-card__image--img"
+            >
+          </div>
+          <div class="product-card__info">
+            <div class="product-card__info--title">
+              <a href="#">Product card 1</a>
+            </div>
+            <div class="product-card__info--price">
+              <span class="regular-price">39.9$</span>
+              <span class="sale-price">59.9$</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card__badges">
+            <span class="badge-sale">Sale</span>
+          </div>
+          <div class="product-card__image">
+            <img
+              src="https://plus.unsplash.com/premium_photo-1715107534993-67196b65cde7?q=80&w=736&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+              alt="product card 1"
+              class="product-card__image--img"
+            >
+          </div>
+          <div class="product-card__info">
+            <div class="product-card__info--title">
+              <a href="#">Product card 1</a>
+            </div>
+            <div class="product-card__info--price">
+              <span class="regular-price">39.9$</span>
+              <span class="sale-price">59.9$</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

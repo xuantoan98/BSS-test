@@ -1,0 +1,30 @@
+{% comment %} Câu 2.2 {% endcomment %}
+<form method="post" action="/cart/add">
+  {% assign product_form_id = 'demo-form-add-to-cart' %}
+  {%- for option in product.options_with_values -%}
+    <label class="form__label" for="Option-{{ section.id }}-{{ forloop.index0 }}">
+      {{ option.name }}
+    </label>
+    <div class="select">
+      <select
+        id="Option-{{ section.id }}-{{ forloop.index0 }}"
+        class="select__select"
+        name="options[{{ option.name | escape }}]"
+        form="{{ product_form_id }}"
+      >
+        <option
+          value="{{ value | escape }}"
+        >
+          {{- value -}}
+        </option>
+      </select>
+    </div>
+  {%- endfor -%}
+  <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+  <input type="number" id="quantity" name="quantity" value="1" min="1">
+  {% if product != blank and product.available %}
+    <input type="submit" value="Add to Cart">
+  {% else %}
+    <button class="btn btn-soldout" disabled>Sold out</button>
+  {% endif %}
+</form>

@@ -1,0 +1,21 @@
+{% comment %} 4.1: Cho biết output của các đoạn code sau: {% endcomment %}
+{{ product.price | money }}
+{% comment %} 
+  Output: Giá của sản phẩm không cài đặt định dạng tiền tệ trong store
+  VD: $10.00
+{% endcomment %}
+
+{{ collection.products.size }}
+{% comment %}
+  Output: Trả ra số lượng sản phẩm có trong collection
+  VD: 30
+{% endcomment %}
+
+{{ 'Hello World' | downcase | replace: ' ', '-' }}
+{% comment %} Output: hello-world {% endcomment %}
+
+{{ article.created_at | date: '%d/%m/%Y' }}
+{% comment %}
+  Output: Ngày tạo của blog post với định dạng ngày/tháng/năm
+  VD: 04/09/2025
+{% endcomment %}

@@ -1,0 +1,22 @@
+{% comment %} Caau 2.3 {% endcomment %}
+{% if cart != empty %}
+  {%- for item in cart.items -%}
+    <p class="line-item-title">{{ item.title }}</p>
+    <p class="line-item-qty">{{ item.quantity }}</p>
+
+    <div class="line-item-price">
+      {% if item.product.compare_at_price > item.product.price %}
+        <span class="regular-price">{{ item.final_price | money }}</span>
+        <span class="sale-price">{{ item.product.compare_at_price | money }}</span>
+      {% else %}
+        <span class="regular-price">{{ item.original_price | money }}</span>
+      {% endif %}
+    </div>
+  {%- endfor -%}
+
+  <div class="total-cart-price">
+    {{ cart.total_price | money }}
+  </div>
+{% else %}
+  <p class="cart-message-empty">Cart empty</p>
+{% endif %}
